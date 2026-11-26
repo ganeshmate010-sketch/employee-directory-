@@ -33,32 +33,11 @@ The project includes a repeatable SQL setup in two places:
 2. **Manual MySQL Workbench / CLI Script:**
    - You can also run `database/employee_directory.sql` in MySQL Workbench or the MySQL CLI to create the `employee_directory` database, tables, and sample data.
 
-### Environment Configuration
-Default settings in `src/main/resources/application.properties` use environment variables so no credentials are stored in Git:
-- `DB_URL` (default: `jdbc:mysql://localhost:3306/employee_directory?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata`)
-- `DB_USERNAME` (default: `root`)
-- `DB_PASSWORD` (default: blank)
 
-Example (Windows PowerShell):
-```powershell
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD="your_mysql_password"
-$env:DB_URL="jdbc:mysql://localhost:3306/employee_directory?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata"
-```
+
 
 ## How to Run
-### Option 1: Spring Tool Suite (STS) / Eclipse
-1. Open STS → **File → Import → Maven → Existing Maven Projects**.
-2. Select the `EmployeeDirectory_OS3` folder (`pom.xml`) and finish.
-3. Ensure MySQL Server (`MySQL80`) is running (and set `DB_PASSWORD` in Run Configurations → Environment if your MySQL `root` user has a password).
-4. Right-click `EmployeeDirectoryApplication.java` → **Run As → Spring Boot App**.
-5. Open `http://localhost:8080` in your browser.
-
-### Option 2: Terminal
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-(On macOS/Linux: `./mvnw spring-boot:run`)
+Terminal
 
 Then open `http://localhost:8080`.
 
