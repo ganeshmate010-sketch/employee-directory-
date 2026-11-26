@@ -2,7 +2,6 @@ package com.os3.employee.controller;
 
 import com.os3.employee.entity.Department;
 import com.os3.employee.repository.DepartmentRepository;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -20,7 +19,7 @@ public class DepartmentController {
 
     @GetMapping
     public List<Department> list() {
-        return repository.findAll(Sort.by("departmentName").ascending());
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")

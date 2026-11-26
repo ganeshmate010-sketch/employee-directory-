@@ -2,9 +2,9 @@ package com.os3.employee.controller;
 
 import com.os3.employee.dto.EmployeeRequest;
 import com.os3.employee.dto.EmployeeResponse;
+import com.os3.employee.dto.PagedResponse;
 import com.os3.employee.service.EmployeeService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -25,7 +25,7 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public Page<EmployeeResponse> list(
+    public PagedResponse<EmployeeResponse> list(
         @RequestParam(required = false) String q,
         @RequestParam(required = false) Long departmentId,
         @RequestParam(required = false) Boolean active,
