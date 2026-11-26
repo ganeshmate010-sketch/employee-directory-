@@ -113,9 +113,16 @@ Then open `http://localhost:8080`.
 ```
 
 ## Screenshots
-- **Dashboard & Employee Directory:** ![Dashboard and Employee List](screenshots/01-dashboard-employee-list.png)
-- **Add Employee Validation:** ![Add Employee Validation](screenshots/02-add-employee-validation.png)
-- **Employee Details Modal:** ![Employee Details Modal](screenshots/03-employee-details.png)
+1. **Dashboard & Employee Directory**
+   ![Dashboard and Employee List](screenshots/01-dashboard-employee-list.png)
+2. **Add Employee Form & Validation**
+   ![Add Employee Validation](screenshots/02-add-employee-validation.png)
+3. **Employee Details Modal**
+   ![Employee Details Modal](screenshots/03-employee-details.png)
+4. **Search, Department/Status Filters & Sorting**
+   ![Search and Filters](screenshots/04-search-and-filters.png)
+5. **Edit Employee & Status Management**
+   ![Edit Employee and Status](screenshots/05-edit-and-status.png)
 
 ## Architecture & Review Notes
 - **Frontend → Backend Communication:** `static/js/app.js` calls the Spring Boot REST endpoints (`/api/employees`, `/api/departments`, `/api/dashboard`) using `fetch` with JSON payloads and query parameters for search, filter, sorting, and pagination.
