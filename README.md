@@ -1,4 +1,4 @@
-# Employee Directory – OS3 Infotech Technical Assignment
+# Employee Directory – OS3
 
 A Java Spring Boot + MySQL full-stack Employee Directory application implementing **Assignment 2: Employee Directory**, including all required features, repeatable Flyway database migrations, structured API validation/error handling, sorting, CSV export, and automated integration tests.
 
