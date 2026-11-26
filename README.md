@@ -1,4 +1,4 @@
-# Employee Directory – OS3
+# Employee Directory – 
 
 A Java Spring Boot + MySQL full-stack Employee Directory application implementing **Assignment 2: Employee Directory** with Spring Web, Spring JDBC (`JdbcTemplate`), Bean Validation, Bootstrap 5, and JavaScript.
 
