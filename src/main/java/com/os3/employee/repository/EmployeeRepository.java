@@ -2,6 +2,7 @@ package com.os3.employee.repository;
 
 import com.os3.employee.dto.PagedResponse;
 import com.os3.employee.entity.Employee;
+import jakarta.annotation.PostConstruct;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -56,6 +57,34 @@ public class EmployeeRepository {
 
     public EmployeeRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+    }
+
+    @PostConstruct
+    void ensureAuditColumns() {
+        if (!hasColumn("created_at")) {
+            jdbcTemplate.execute(
+                "ALTER TABLE employees ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP"
+            );
+        }
+        if (!hasColumn("updated_at")) {
+            jdbcTemplate.execute(
+                "ALTER TABLE employees ADD COLUMN updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+            );
+        }
+    }
+
+    private boolean hasColumn(String columnName) {
+        Integer count = jdbcTemplate.queryForObject(
+            """
+            SELECT COUNT(*) FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = 'employees'
+              AND COLUMN_NAME = ?
+            """,
+            Integer.class,
+            columnName
+        );
+        return count != null && count > 0;
     }
 
     public PagedResponse<Employee> findPage(
